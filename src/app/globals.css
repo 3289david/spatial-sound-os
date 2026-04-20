@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #0a0a0f;
+  --bg-card: #13131a;
+  --bg-hover: #1a1a24;
+  --border: #1e1e2a;
+  --border-light: #2a2a3a;
+  --accent: #7c3aed;
+  --accent-light: #a78bfa;
+  --muted: #71717a;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { height: 100%; background: var(--bg); color: #e4e4e7; font-family: system-ui, -apple-system, sans-serif; }
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #2a2a3a; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #3a3a4a; }
+
+/* Glassmorphism */
+@layer utilities {
+  .glass { background: rgba(19, 19, 26, 0.8); backdrop-filter: blur(12px); border: 1px solid rgba(30, 30, 42, 0.6); }
+  .glass-strong { background: rgba(19, 19, 26, 0.95); backdrop-filter: blur(20px); border: 1px solid rgba(42, 42, 58, 0.8); }
+}
+
+/* Sound card active glow */
+.sound-active {
+  box-shadow: 0 0 0 1px rgba(124, 58, 237, 0.5), 0 0 20px rgba(124, 58, 237, 0.15);
+}
+
+/* Slider styles */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  height: 4px;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  background: #2a2a3a;
+  height: 4px;
+  border-radius: 2px;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #a78bfa;
+  margin-top: -5px;
+  transition: transform 0.15s;
+}
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+/* Waveform visualization */
+.waveform-bar {
+  transition: height 0.1s ease-out;
+}
+
+/* Page transitions */
+.page-enter {
+  animation: fadeIn 0.2s ease-out;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Category pills */
+.category-pill {
+  transition: all 0.15s ease;
+}
+.category-pill:hover {
+  transform: translateY(-1px);
+}
+.category-pill.active {
+  box-shadow: 0 0 12px currentColor;
+}
+
+/* Music progress bar */
+.progress-bar {
+  transition: width 0.3s linear;
+}
+
+/* Tooltip */
+[data-tooltip] {
+  position: relative;
+}
+[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%) scale(0.95);
+  padding: 4px 8px;
+  background: #1e1e2a;
+  color: #e4e4e7;
+  font-size: 12px;
+  border-radius: 6px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.15s;
+}
+[data-tooltip]:hover::after {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+}
